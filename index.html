@@ -75,8 +75,8 @@ function seed(){
   const P=(wid,name,cat,price,unit,icon,color)=>({id:uid(),wid,name,cat,price,unit,icon,color,img:'',inStock:true});
   const users=[
     {id:'a1',role:'admin',name:'إدارة المنصة',user:'admin',pass:'1234'},
-    {id:'w1',role:'warehouse',name:'الحاج سيد - مخزن النور',user:'noor',pass:'1234',wid:'wh1'},
-    {id:'w2',role:'warehouse',name:'أ. كريم - مخزن الأمل',user:'amal',pass:'1234',wid:'wh2'},
+    {id:'w1',role:'warehouse',name:'الحاج سيد - مخزن النور',user:'noor',pass:'1234',phone:'01000000021',wid:'wh1'},
+    {id:'w2',role:'warehouse',name:'أ. كريم - مخزن الأمل',user:'amal',pass:'1234',phone:'01000000022',wid:'wh2'},
     {id:'r1',role:'rep',name:'أحمد (مندوب)',user:'ahmed',pass:'1234',phone:'01000000001',wids:['wh1','wh2'],areas:['المنصورة','طلخا']},
     {id:'r2',role:'rep',name:'محمود (مندوب)',user:'mahmoud',pass:'1234',phone:'01000000002',wids:['wh1','wh2'],areas:['ميت غمر','دكرنس']},
     {id:'c1',role:'customer',name:'سوبر ماركت السلام',owner:'عم رضا',user:'salam',pass:'1234',phone:'01000000011',rep:'r1',area:'المنصورة - حي الجامعة'},
@@ -149,6 +149,7 @@ function loginView(){
   ${grp('admin','الإدارة (لوحة كل شيء)')}${grp('warehouse','مخزن (صاحب المخزن)')}${grp('rep','مندوب')}${grp('customer','عميل (صاحب محل)')}</div>`;
 }
 function doLogin(u,p){const x=DB.users.find(x=>x.user.toLowerCase()===u.toLowerCase()&&x.pass===p);if(!x){toast('اسم المستخدم أو كلمة السر غلط');return}
+  if(x.active===false){toast('الحساب ده موقوف. كلّم الإدارة');return}
   location.hash='#/';S={uid:x.id,tab:x.role==='customer'?'shop':x.role==='admin'?'dash':'orders'};saveS();cart={};curW=null;curCat='الكل';q='';render()}
 function logout(){S={};saveS();closeSheet();location.hash='#/';render();scrollTo(0,0)}
 
@@ -157,7 +158,7 @@ function render(){
   const app=document.getElementById('app');const u=me();
   if(!u){pubRender();return}
   const role=u.role;
-  const tabs={admin:[['dash','📊','الرئيسية'],['orders','📥','الطلبات'],['leads','📞','الزوار'],['areps','🧑‍💼','المندوبين'],['ents','🏬','المخازن']],warehouse:[['orders','📥','الطلبات'],['products','📦','المنتجات'],['reps','🧑‍💼','المندوبين'],['settings','⚙️','الإعدادات']],
+  const tabs={admin:[['dash','📊','الرئيسية'],['orders','📥','الطلبات'],['leads','📞','الزوار'],['manage','🛠️','الإدارة']],warehouse:[['orders','📥','الطلبات'],['products','📦','المنتجات'],['reps','🧑‍💼','المندوبين'],['settings','⚙️','الإعدادات']],
     rep:[['orders','📥','الطلبات'],['leads','📞','الزوار'],['custs','🏪','عملائي'],['comm','💰','عمولتي']],
     customer:[['shop','🛒','المتجر'],['myorders','🧾','طلباتي']]}[role];
   if(!tabs.find(t=>t[0]===S.tab))S.tab=tabs[0][0];
@@ -167,7 +168,7 @@ function render(){
   <div class="demo">نسخة تجريبية - بيانات وأسعار تجريبية</div><main id="main"></main>
   ${role==='customer'&&S.tab==='shop'&&cartCount()?cartBar():''}
   <nav>${tabs.map(t=>`<button class="${S.tab===t[0]?'on':''}" onclick="go('${t[0]}')"><span class="i">${t[1]}</span>${t[2]}${(t[0]==='orders'?badge:t[0]==='leads'?lb:0)?`<span class="bd">${n(t[0]==='orders'?badge:lb)}</span>`:''}</button>`).join('')}</nav>`;
-  const v={leads:leadsView,dash:dashView,areps:adminReps,ents:entsView,orders:ordersView,products:productsView,settings:settingsView,reps:repsView,custs:custsView,comm:commView,shop:shopView,myorders:ordersView}[S.tab];
+  const v={manage:manageView,leads:leadsView,dash:dashView,areps:adminReps,ents:entsView,orders:ordersView,products:productsView,settings:settingsView,reps:repsView,custs:custsView,comm:commView,shop:shopView,myorders:ordersView}[S.tab];
   document.getElementById('main').innerHTML=v(u);
 }
 const go=t=>{S.tab=t;saveS();render();scrollTo(0,0)};
@@ -241,7 +242,7 @@ function settingsView(u){
   const w=W(u.wid);
     return `<h2>إعدادات المخزن</h2><div class="card"><h3>${esc(w.name)}</h3>
   <div class="ph">⚠️ أرقام تجريبية. النسب دي لسه قيد الاتفاق وممكن تتغير في أي وقت.</div>
-  <div class="fld"><label>عمولة المندوب على كل طلب (٪)</label><input id="s_rep" type="number" inputmode="decimal" step="0.1" value="${w.repPct}"></div>
+  <div class="fld"><label>عمولة المندوب الافتراضية (٪) - لو المندوب ملوش نسبة خاصة</label><input id="s_rep" type="number" inputmode="decimal" step="0.1" value="${w.repPct}"></div>
   <div class="fld"><label>رسوم المنصة (٪) - قيد التفاوض</label><input id="s_plat" type="number" inputmode="decimal" step="0.1" value="${w.platPct}"></div>
   <button class="btn" onclick="saveSet('${w.id}')">حفظ</button><div class="mut" style="margin-top:8px">التغيير يسري على الطلبات الجديدة فقط.</div></div>
 `;
@@ -302,11 +303,11 @@ const cartCount=()=>Object.values(cart).reduce((s,x)=>s+x,0);
 function cartTotal(){return Object.entries(cart).reduce((s,[id,q])=>{const p=DB.products.find(x=>x.id===id);return s+(p?p.price*q:0)},0)}
 function cartBar(){return `<div class="cartbar"><button class="btn" onclick="cartSheet()">🛒 السلة (${n(cartCount())} صنف) • ${money(cartTotal())} ›</button></div>`}
 function shopView(u){
-  if(!curW)curW=DB.wh[0].id;
+  const aw=DB.wh.filter(wActive);if(!aw.length)return '<div class="empty">مفيش مخازن متاحة دلوقتي</div>';if(!curW||!aw.find(w=>w.id===curW))curW=aw[0].id;
   const ps=DB.products.filter(p=>p.wid===curW&&(curCat==='الكل'||p.cat===curCat)&&(!q||p.name.includes(q)));
   const rep=u?U(u.rep):null;
   return `${u?`<div class="card" style="background:#ecfdf5">مندوبك: <b>${esc(rep.name)}</b>${rep.phone?' • '+esc(rep.phone):''}</div>`:`<div class="card" style="background:#ecfdf5">تصفّح المنتجات والأسعار بدون تسجيل. لما تختار اللي عاوزه اضغط «اطلب أوردر».</div>`}
-  <div class="chips">${DB.wh.map(w=>`<button class="chip ${w.id===curW?'on':''}" onclick="setW('${w.id}')">${w.icon} ${esc(w.name)}</button>`).join('')}</div>
+  <div class="chips">${aw.map(w=>`<button class="chip ${w.id===curW?'on':''}" onclick="setW('${w.id}')">${w.icon} ${esc(w.name)}</button>`).join('')}</div>
   <div class="fld"><input id="srch" placeholder="🔎 ابحث عن صنف" value="${esc(q)}" oninput="q=this.value;partial()"></div>
   <div class="chips">${['الكل',...CATS].map(c=>`<button class="chip ${c===curCat?'on':''}" onclick="curCat='${c}';render()">${c}</button>`).join('')}</div>
   <div class="grid" id="pgrid">${gridHtml(ps)}</div>`;
@@ -330,7 +331,7 @@ function placeOrder(){
   const items=Object.entries(cart).map(([id,qt])=>{const p=DB.products.find(x=>x.id===id);return p&&{pid:p.id,name:p.name,price:p.price,unit:p.unit,qty:qt}}).filter(Boolean);
   if(!items.length)return;
   const total=items.reduce((s,i)=>s+i.price*i.qty,0);
-  const o={id:DB.nextOrder++,wid:w.id,cid:u.id,rid:u.rep,items,total,repPct:w.repPct,platPct:w.platPct,commission:Math.round(total*w.repPct)/100,status:'new',ts:Date.now(),note:(document.getElementById('o_note')||{}).value||''};
+  const o={id:DB.nextOrder++,wid:w.id,cid:u.id,rid:u.rep,items,total,repPct:effPct(u.rep,w),platPct:w.platPct,commission:Math.round(total*effPct(u.rep,w))/100,status:'new',ts:Date.now(),note:(document.getElementById('o_note')||{}).value||''};
   DB.orders.push(o);save();cart={};closeSheet();S.tab='myorders';saveS();render();toast('تم إرسال الطلب ✅');setTimeout(()=>orderSheet(o.id),300)
 }
 
@@ -372,7 +373,7 @@ function submitLead(){
   if(DB.users.some(x=>x.user===phone)){toast('رقمك مسجل عندنا. ادخل بحسابك من زر «دخول»');return}
   if(DB.leads.some(l=>l.phone===phone&&(l.status==='new'||l.status==='contacted'))){toast('طلبك وصلنا قبل كده والمندوب هيتصل بيك');return}
   const items=Object.entries(cart).map(([id,qq])=>{const p=DB.products.find(x=>x.id===id);return p&&{pid:p.id,name:p.name,price:p.price,unit:p.unit,qty:qq}}).filter(Boolean);
-  const reps=DB.users.filter(r=>r.role==='rep'&&(r.areas||[]).includes(f.area));
+  const reps=DB.users.filter(r=>r.role==='rep'&&uActive(r)&&(r.areas||[]).includes(f.area));
   const l={id:DB.nextLead++,name:f.name.trim(),phone,area:f.area,address:f.address.trim(),wid:curW,items,total:items.reduce((s,i)=>s+i.price*i.qty,0),note:f.note.trim(),status:'new',ts:Date.now(),repId:reps.length===1?reps[0].id:null,custId:null};
   DB.leads.push(l);save();cart={};reqForm={name:'',phone:'',area:'',address:'',note:''};sentLead=l;render();scrollTo(0,0)
 }
@@ -435,7 +436,7 @@ function doConvert(id){
   const c={id:'c'+uid(),role:'customer',name,owner:v_owner.value.trim(),user:l.phone,pass:code,phone:l.phone,rep:l.repId,area:v_addr.value.trim()};
   DB.users.push(c);
   let ordId=null;
-  if(v_order.checked){const w=W(l.wid);const o={id:DB.nextOrder++,wid:l.wid,cid:c.id,rid:l.repId,items:l.items.map(i=>({...i})),total:l.total,repPct:w.repPct,platPct:w.platPct,commission:Math.round(l.total*w.repPct)/100,status:'new',ts:Date.now(),note:'من طلب زائر #'+l.id};DB.orders.push(o);ordId=o.id}
+  if(v_order.checked){const w=W(l.wid);const o={id:DB.nextOrder++,wid:l.wid,cid:c.id,rid:l.repId,items:l.items.map(i=>({...i})),total:l.total,repPct:effPct(l.repId,w),platPct:w.platPct,commission:Math.round(l.total*effPct(l.repId,w))/100,status:'new',ts:Date.now(),note:'من طلب زائر #'+l.id};DB.orders.push(o);ordId=o.id}
   l.status='converted';l.custId=c.id;save();render();credSheet(name,l.phone,code,ordId)
 }
 function credSheet(name,phone,code,ordId){
@@ -444,6 +445,88 @@ function credSheet(name,phone,code,ordId){
   <div class="card">العميل: <b>${esc(name)}</b><br>اسم المستخدم: <b dir="ltr">${esc(phone)}</b><br>كود الدخول: <b dir="ltr" style="font-size:20px">${esc(code)}</b>${ordId?`<br>أول أوردر: <b>#${n(ordId)}</b>`:''}</div>
   <div class="mut" style="margin-bottom:10px">اديله الكود ده. هو اللي هيدخل بيه ويطلب بنفسه بعد كده.</div>
   <div style="display:grid;gap:8px"><a class="btn" style="text-align:center;text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/2${esc(phone.replace(/^0/,''))}?text=${msg}">أرسل بيانات الدخول واتساب</a><button class="btn out" onclick="closeSheet()">إغلاق</button></div>`);
+}
+
+/* ---------- owner management (admin) ---------- */
+let msub='wh';
+const sumBy=(a,f)=>a.reduce((s,o)=>s+f(o),0);
+const wActive=w=>w.active!==false, uActive=x=>x.active!==false;
+const effPct=(rid,w)=>{const r=U(rid);return(r&&r.pct!=null&&r.pct!=='')?Number(r.pct):w.repPct};
+const repAreasTxt=r=>(r.areas||[]).join('، ')||'بدون مناطق';
+const stTag=a=>`<span class="tag ${a?'s-done':'s-cancel'}">${a?'نشط':'موقوف'}</span>`;
+function manageView(u){
+  const reps=DB.users.filter(x=>x.role==='rep'),custs=DB.users.filter(x=>x.role==='customer');
+  const seg=[['wh','المخازن',DB.wh.length],['reps','المندوبين',reps.length],['cust','العملاء',custs.length]];
+  let body='';
+  if(msub==='wh')body=`<div class="row"><h3 class="sp">كل المخازن</h3><button class="btn sm" onclick="whForm()">+ مخزن</button></div>`+DB.wh.map(w=>{
+    const ow=DB.users.find(x=>x.role==='warehouse'&&x.wid===w.id)||{},os=DB.orders.filter(o=>o.wid===w.id&&act(o));
+    return `<div class="card"${wActive(w)?'':' style="opacity:.7"'}><div class="row"><b>${w.icon||'🏬'} ${esc(w.name)}</b><span class="sp"></span>${stTag(wActive(w))}</div>
+    <div class="mut" style="margin:4px 0">تليفون: <span dir="ltr">${esc(ow.phone||'-')}</span> • دخول: <span dir="ltr">${esc(ow.user||'-')}</span></div>
+    <div class="mut">${n(DB.products.filter(p=>p.wid===w.id).length)} منتج • ${n(os.length)} طلب • ${money(sumBy(os,o=>o.total))}<br>عمولة المندوب الافتراضية ${n(w.repPct,1)}٪ • رسوم المنصة ${n(w.platPct,1)}٪ (تجريبية)</div>
+    <div class="row" style="margin-top:8px"><button class="btn out sm" onclick="whForm('${w.id}')">تعديل</button><button class="btn ${wActive(w)?'red':''} sm" onclick="toggleActive('wh','${w.id}')">${wActive(w)?'إيقاف':'تفعيل'}</button></div></div>`}).join('');
+  if(msub==='reps')body=`<div class="row"><h3 class="sp">كل المندوبين</h3><button class="btn sm" onclick="adminRepForm()">+ مندوب</button></div>`+reps.map(r=>{
+    const cs=custs.filter(c=>c.rep===r.id),os=DB.orders.filter(o=>o.rid===r.id&&act(o));
+    return `<div class="card"${uActive(r)?'':' style="opacity:.7"'}><div class="row"><b>🧑‍💼 ${esc(r.name)}</b><span class="sp"></span>${stTag(uActive(r))}</div>
+    <div class="mut" style="margin:4px 0">تليفون: <span dir="ltr">${esc(r.phone||'-')}</span> • دخول: <span dir="ltr">${esc(r.user)}</span></div>
+    <div class="mut">المناطق: <b>${esc(repAreasTxt(r))}</b><br>العمولة: <b>${r.pct!=null&&r.pct!==''?n(r.pct,1)+'٪':'افتراضي المخزن'}</b></div>
+    <div class="mut" style="margin-top:4px">${n(cs.length)} عميل • ${n(os.length)} طلب • مبيعات ${money(sumBy(os,o=>o.total))} • عمولة ${money(sumBy(os,o=>o.commission))} • ${n(DB.leads.filter(l=>l.repId===r.id&&l.status==='new').length)} زائر جديد</div>
+    <div class="row" style="margin-top:8px"><button class="btn out sm" onclick="adminRepForm('${r.id}')">تعديل</button><button class="btn ${uActive(r)?'red':''} sm" onclick="toggleActive('rep','${r.id}')">${uActive(r)?'إيقاف':'تفعيل'}</button></div></div>`}).join('');
+  if(msub==='cust')body=`<h3>كل العملاء</h3>`+custs.map(c=>`<div class="card"><b>🏪 ${esc(c.name)}</b><div class="mut">${esc(c.area||'')} • مندوب: ${esc(U(c.rep).name)} • ${n(DB.orders.filter(o=>o.cid===c.id&&act(o)).length)} طلب</div></div>`).join('');
+  return `<h2>الإدارة</h2><div class="chips">${seg.map(x=>`<button class="chip ${msub===x[0]?'on':''}" onclick="msub='${x[0]}';render()">${x[1]} (${n(x[2])})</button>`).join('')}</div>`+body;
+}
+function toggleActive(kind,id){
+  const o=kind==='wh'?W(id):U(id);const on=kind==='wh'?wActive(o):uActive(o);
+  if(on&&!confirm((kind==='wh'?'إيقاف المخزن؟':'إيقاف المندوب؟')+' بياناته هتفضل محفوظة، بس مش هيقدر يدخل.'))return;
+  o.active=!on;if(kind==='wh'){const ow=DB.users.find(x=>x.role==='warehouse'&&x.wid===id);if(ow)ow.active=!on}
+  save();render();toast(on?'تم الإيقاف':'تم التفعيل')
+}
+const phoneTaken=(ph,exceptId)=>DB.users.some(x=>x.user===ph&&x.id!==exceptId);
+function whForm(id){
+  const w=id?W(id):{name:'',repPct:2,platPct:0};const ow=id?DB.users.find(x=>x.role==='warehouse'&&x.wid===id)||{}:{};
+  sheet(`<h2>${id?'تعديل مخزن':'إضافة مخزن'}</h2>
+  <div class="fld"><label>اسم المخزن</label><input id="m_name" value="${esc(w.name)}"></div>
+  <div class="fld"><label>رقم التليفون ${id?'':'(هو اسم المستخدم للدخول)'}</label><input id="m_phone" type="tel" inputmode="numeric" dir="ltr" value="${esc(ow.phone||'')}"></div>
+  <div class="fld"><label>كلمة سر الدخول ${id?'(سيبها فاضية لو مش هتغيرها)':''}</label><input id="m_pass" dir="ltr" autocomplete="off"></div>
+  <div class="row"><div class="fld sp"><label>عمولة المندوب الافتراضية ٪</label><input id="m_rep" type="number" step="0.1" inputmode="decimal" value="${w.repPct}"></div><div class="fld sp"><label>رسوم المنصة ٪</label><input id="m_plat" type="number" step="0.1" inputmode="decimal" value="${w.platPct}"></div></div>
+  <div class="ph">النسب تجريبية وقيد الاتفاق.</div>
+  <div style="display:grid;gap:8px"><button class="btn" onclick="saveWh('${id||''}')">${id?'حفظ':'إضافة المخزن'}</button><button class="btn out" onclick="closeSheet()">إلغاء</button></div>`);
+}
+function saveWh(id){
+  const name=m_name.value.trim(),ph=m_phone.value.replace(/\D/g,''),pw=m_pass.value;
+  const ow=id?DB.users.find(x=>x.role==='warehouse'&&x.wid===id):null;
+  if(!name||ph.length<8){toast('اكتب اسم المخزن ورقم التليفون');return}
+  if(!id&&pw.length<4){toast('كلمة السر 4 حروف أو أكتر');return}
+  if(id&&pw&&pw.length<4){toast('كلمة السر 4 حروف أو أكتر');return}
+  if(phoneTaken(ph,ow&&ow.id)){toast('الرقم ده مستخدم قبل كده');return}
+  const rp=Math.max(0,parseFloat(m_rep.value)||0),pp=Math.max(0,parseFloat(m_plat.value)||0);
+  if(id){const w=W(id);w.name=name;w.repPct=rp;w.platPct=pp;if(ow){if(ow.user===ow.phone)ow.user=ph;ow.phone=ph;ow.name=name;if(pw)ow.pass=pw}}
+  else{const wid='wh'+uid(),uidw='w'+uid();DB.wh.push({id:wid,name,owner:uidw,repPct:rp,platPct:pp,icon:'🏬',active:true});
+    DB.users.push({id:uidw,role:'warehouse',name,user:ph,pass:pw,phone:ph,wid,active:true});
+    DB.users.filter(r=>r.role==='rep').forEach(r=>{r.wids=r.wids||[];r.wids.push(wid)})}
+  save();closeSheet();render();toast(id?'تم الحفظ':'تمت إضافة المخزن')
+}
+function adminRepForm(id){
+  const r=id?U(id):{name:'',areas:[],pct:''};
+  sheet(`<h2>${id?'تعديل مندوب':'إضافة مندوب'}</h2>
+  <div class="fld"><label>اسم المندوب</label><input id="m_name" value="${esc(id?r.name:'')}"></div>
+  <div class="fld"><label>رقم التليفون ${id?'':'(هو اسم المستخدم للدخول)'}</label><input id="m_phone" type="tel" inputmode="numeric" dir="ltr" value="${esc(r.phone||'')}"></div>
+  <div class="fld"><label>كلمة سر الدخول ${id?'(سيبها فاضية لو مش هتغيرها)':''}</label><input id="m_pass" dir="ltr" autocomplete="off"></div>
+  <div class="fld"><label>المناطق اللي بيغطيها (اختار واحدة أو أكتر)</label><div class="chips" style="flex-wrap:wrap">${AREAS.slice(0,-1).map(a=>`<label class="chip"><input type="checkbox" class="ar-cb" value="${a}" ${(r.areas||[]).includes(a)?'checked':''} style="width:auto;margin-inline-end:4px">${a}</label>`).join('')}</div></div>
+  <div class="fld"><label>نسبة العمولة ٪ (فاضية = افتراضي المخزن)</label><input id="m_pct" type="number" step="0.1" inputmode="decimal" value="${r.pct==null?'':r.pct}"></div>
+  <div class="ph">نسبة العمولة تجريبية وقيد الاتفاق.</div>
+  <div style="display:grid;gap:8px"><button class="btn" onclick="saveAdminRep('${id||''}')">${id?'حفظ':'إضافة المندوب'}</button><button class="btn out" onclick="closeSheet()">إلغاء</button></div>`);
+}
+function saveAdminRep(id){
+  const name=m_name.value.trim(),ph=m_phone.value.replace(/\D/g,''),pw=m_pass.value;
+  if(!name||ph.length<8){toast('اكتب الاسم ورقم التليفون');return}
+  if(!id&&pw.length<4){toast('كلمة السر 4 حروف أو أكتر');return}
+  if(id&&pw&&pw.length<4){toast('كلمة السر 4 حروف أو أكتر');return}
+  if(phoneTaken(ph,id)){toast('الرقم ده مستخدم قبل كده');return}
+  const areas=[...document.querySelectorAll('.ar-cb:checked')].map(x=>x.value);
+  const pct=m_pct.value===''?null:Math.max(0,parseFloat(m_pct.value)||0);
+  if(id){const r=U(id);if(r.user===r.phone)r.user=ph;r.phone=ph;r.name=name;r.areas=areas;r.pct=pct;if(pw)r.pass=pw}
+  else DB.users.push({id:'r'+uid(),role:'rep',name,user:ph,pass:pw,phone:ph,wids:DB.wh.map(w=>w.id),areas,pct,active:true});
+  save();closeSheet();render();toast(id?'تم الحفظ':'تمت إضافة المندوب')
 }
 /* ---------- admin ---------- */
 const act=o=>o.status!=='cancel';
