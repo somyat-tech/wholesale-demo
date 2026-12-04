@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f766e">
+<title>جملة Gomla</title>
+<style>
+:root{--g:#0f766e;--g2:#115e59;--bg:#f3f5f4;--card:#fff;--tx:#14231f;--mut:#6b7a76;--bd:#e2e8e6;--warn:#b45309;--red:#b91c1c}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--tx);font-family:"Segoe UI",Tahoma,"Noto Sans Arabic",Arial,sans-serif;font-size:16px}
+button,input,select,textarea{font:inherit;color:inherit}
+#app{max-width:520px;margin:0 auto;min-height:100vh;padding-bottom:84px;position:relative}
+header{background:var(--g);color:#fff;padding:12px 14px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:5}
+header .t{flex:1;line-height:1.25}header .t b{font-size:17px;display:block}header .t small{opacity:.85;font-size:13px}
+header button{background:rgba(255,255,255,.18);border:0;color:#fff;border-radius:10px;padding:8px 12px}
+.brand{font-weight:800;font-size:17px;white-space:nowrap;margin-inline-end:4px}
+.demo{background:#fef3c7;color:#78350f;font-size:12.5px;text-align:center;padding:5px 8px}
+main{padding:12px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--bd);display:flex;max-width:520px;margin:0 auto;z-index:6;padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;border:0;background:none;padding:9px 2px 8px;color:var(--mut);font-size:13px;display:flex;flex-direction:column;align-items:center;gap:2px;position:relative}
+nav button .i{font-size:22px}nav button.on{color:var(--g);font-weight:700}
+nav .bd{position:absolute;top:3px;right:calc(50% - 22px);background:var(--red);color:#fff;border-radius:10px;font-size:11px;min-width:18px;padding:0 5px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px;margin-bottom:10px}
+.row{display:flex;align-items:center;gap:10px}.sp{flex:1}
+h2{font-size:18px;margin:4px 2px 10px}h3{font-size:16px;margin:0 0 6px}
+.mut{color:var(--mut);font-size:13.5px}
+.btn{background:var(--g);color:#fff;border:0;border-radius:12px;padding:12px 16px;font-weight:700;width:100%}
+.btn.sm{width:auto;padding:8px 14px;font-size:14px}.btn.out{background:#fff;color:var(--g);border:1.5px solid var(--g)}
+.btn.red{background:#fff;color:var(--red);border:1.5px solid var(--red)}.btn:disabled{opacity:.45}
+.fld{margin-bottom:10px}.fld label{display:block;font-size:13.5px;color:var(--mut);margin-bottom:4px}
+.fld input,.fld select,.fld textarea{width:100%;padding:11px;border:1.5px solid var(--bd);border-radius:10px;background:#fff}
+.tag{display:inline-block;border-radius:20px;padding:3px 10px;font-size:12.5px;font-weight:700}
+.s-new{background:#dbeafe;color:#1e40af}.s-prep{background:#fef3c7;color:#92400e}.s-out{background:#ede9fe;color:#5b21b6}.s-done{background:#dcfce7;color:#166534}.s-cancel{background:#fee2e2;color:#991b1b}
+.pimg{width:58px;height:58px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:30px;flex:none;overflow:hidden;background-size:cover;background-position:center}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pc{background:#fff;border:1px solid var(--bd);border-radius:14px;padding:8px;display:flex;flex-direction:column;gap:4px}
+.pc .pimg{width:100%;height:92px;font-size:46px}.pc b{font-size:14.5px;line-height:1.3}.pc .pr{color:var(--g2);font-weight:800}
+.qty{display:flex;align-items:center;justify-content:space-between;background:var(--bg);border-radius:10px}
+.qty button{border:0;background:var(--g);color:#fff;width:38px;height:36px;border-radius:10px;font-size:20px}
+.qty span{font-weight:700}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:4px}
+.chip{border:1.5px solid var(--bd);background:#fff;border-radius:20px;padding:6px 14px;white-space:nowrap;font-size:14px}
+.chip.on{background:var(--g);color:#fff;border-color:var(--g)}
+.sheetbg{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:#fff;width:100%;max-width:520px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:16px}
+.stat{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.stat div{background:#fff;border:1px solid var(--bd);border-radius:14px;padding:10px}.stat b{display:block;font-size:20px;color:var(--g2)}
+.cartbar{position:fixed;bottom:64px;left:0;right:0;max-width:520px;margin:0 auto;padding:0 12px;z-index:7}
+.ph{background:#fff7ed;border:1.5px dashed #fb923c;border-radius:10px;padding:8px;font-size:13px;color:#9a3412;margin-bottom:10px}
+.steps{display:flex;gap:4px;margin:8px 0 12px}.steps i{flex:1;height:6px;border-radius:4px;background:var(--bd)}.steps i.on{background:var(--g)}
+.login{padding:18px 14px}.login .logo{text-align:center;font-size:54px}
+.demoacc{display:flex;align-items:center;gap:10px;border:1px solid var(--bd);background:#fff;border-radius:12px;padding:10px;margin-bottom:8px;width:100%;text-align:right}
+.toast{position:fixed;top:70px;left:50%;transform:translateX(-50%);background:#14231f;color:#fff;padding:10px 18px;border-radius:24px;z-index:50;font-size:14.5px}
+.empty{text-align:center;color:var(--mut);padding:30px 10px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const KEY='wh_demo_v1';
+const ST=[['new','جديد'],['prep','جاري التحضير'],['out','خرج للتوصيل'],['done','تم التسليم']];
+const stLabel=s=>s==='cancel'?'ملغي':(ST.find(x=>x[0]===s)||[])[1];
+const CATS=['بسكويت','شيكولاتة','مصاصات','حلوى','منظفات'];
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const n=(x,d=0)=>Number(x).toLocaleString('ar-EG',{maximumFractionDigits:d,minimumFractionDigits:d});
+const money=x=>n(x,(Math.round(x*100)%100)?2:0)+' ج.م';
+const uid=()=>Math.random().toString(36).slice(2,9);
+
+function seed(){
+  const P=(wid,name,cat,price,unit,icon,color)=>({id:uid(),wid,name,cat,price,unit,icon,color,img:'',inStock:true});
+  const users=[
+    {id:'a1',role:'admin',name:'إدارة المنصة',user:'admin',pass:'1234'},
+    {id:'w1',role:'warehouse',name:'الحاج سيد - مخزن النور',user:'noor',pass:'1234',wid:'wh1'},
+    {id:'w2',role:'warehouse',name:'أ. كريم - مخزن الأمل',user:'amal',pass:'1234',wid:'wh2'},
+    {id:'r1',role:'rep',name:'أحمد (مندوب)',user:'ahmed',pass:'1234',phone:'01000000001',wids:['wh1','wh2']},
+    {id:'r2',role:'rep',name:'محمود (مندوب)',user:'mahmoud',pass:'1234',phone:'01000000002',wids:['wh1','wh2']},
+    {id:'c1',role:'customer',name:'سوبر ماركت السلام',owner:'عم رضا',user:'salam',pass:'1234',phone:'01000000011',rep:'r1',area:'المنصورة - حي الجامعة'},
+    {id:'c2',role:'customer',name:'بقالة الحاج علي',owner:'الحاج علي',user:'ali',pass:'1234',phone:'01000000012',rep:'r1',area:'طلخا'},
+    {id:'c3',role:'customer',name:'ركن النيل للبقالة',owner:'ماجد',user:'nile',pass:'1234',phone:'01000000013',rep:'r2',area:'ميت غمر'}
+  ];
+  const wh=[{id:'wh1',name:'مخزن النور للجملة',owner:'w1',repPct:2,platPct:0,icon:'🏬'},{id:'wh2',name:'مخزن الأمل للتوزيع',owner:'w2',repPct:1.5,platPct:0,icon:'🏪'}];
+  const products=[
+    P('wh1','بسكويت كرواسون (كرتونة ٤٨)','بسكويت',480,'كرتونة','🥐','#fde68a'),
+    P('wh1','بسكويت شاي سادة (كرتونة ٣٦)','بسكويت',216,'كرتونة','🍪','#fed7aa'),
+    P('wh1','ويفر بالشيكولاتة (كرتونة ٦٠)','بسكويت',300,'كرتونة','🧇','#fcd9b6'),
+    P('wh1','بسكويت بالتمر (كرتونة ٢٤)','بسكويت',180,'كرتونة','🍘','#e7d3b0'),
+    P('wh1','شيكولاتة لوح بالبندق (علبة ٢٤)','شيكولاتة',360,'علبة','🍫','#d6b8a0'),
+    P('wh1','شيكولاتة ويفر كات (علبة ٣٠)','شيكولاتة',420,'علبة','🍫','#c9a58b'),
+    P('wh1','دراجيه شيكولاتة (كيس ١ كجم)','شيكولاتة',165,'كيس','🍬','#e9c9e0'),
+    P('wh1','مصاصة فواكه (برطمان ١٠٠)','مصاصات',95,'برطمان','🍭','#fbcfe8'),
+    P('wh1','مصاصة كرة بالعلكة (برطمان ٥٠)','مصاصات',110,'برطمان','🍭','#fecdd3'),
+    P('wh1','لوليبوب كبير (علبة ٣٠)','مصاصات',150,'علبة','🍭','#ddd6fe'),
+    P('wh1','حلوى جيلي دببة (كيس ١ كجم)','حلوى',120,'كيس','🧸','#bbf7d0'),
+    P('wh1','كراميل (كيس ١ كجم)','حلوى',85,'كيس','🍯','#fde68a'),
+    P('wh1','علكة بالنعناع (علبة ١٠٠)','حلوى',70,'علبة','🫧','#a7f3d0'),
+    P('wh1','مسحوق غسيل ٣ كجم (كرتونة ٤)','منظفات',520,'كرتونة','🧺','#bfdbfe'),
+    P('wh1','سائل أطباق ٧٠٠ مل (كرتونة ١٢)','منظفات',360,'كرتونة','🧴','#a5f3fc'),
+    P('wh1','كلور ١ لتر (كرتونة ١٢)','منظفات',240,'كرتونة','🧼','#c7d2fe'),
+    P('wh2','بسكويت كرواسون (كرتونة ٤٨)','بسكويت',476,'كرتونة','🥐','#fde68a'),
+    P('wh2','ويفر بالكريمة (كرتونة ٦٠)','بسكويت',310,'كرتونة','🧇','#fcd9b6'),
+    P('wh2','شيكولاتة لوح بالحليب (علبة ٢٤)','شيكولاتة',340,'علبة','🍫','#d6b8a0'),
+    P('wh2','مصاصة فواكه (برطمان ١٠٠)','مصاصات',98,'برطمان','🍭','#fbcfe8'),
+    P('wh2','حلوى مارشميلو (كيس ٥٠٠ جم)','حلوى',60,'كيس','🍡','#fbcfe8'),
+    P('wh2','مسحوق غسيل ٣ كجم (كرتونة ٤)','منظفات',515,'كرتونة','🧺','#bfdbfe'),
+    P('wh2','منعم أقمشة ١ لتر (كرتونة ١٢)','منظفات',390,'كرتونة','🧴','#e9d5ff')
+  ];
+  const ord=(num,wid,cid,rid,idx,qtys,status,ago)=>{
+    const items=idx.map((i,k)=>{const p=products.filter(p=>p.wid===wid)[i];return{pid:p.id,name:p.name,price:p.price,unit:p.unit,qty:qtys[k]}});
+    const total=items.reduce((s,i)=>s+i.price*i.qty,0);const w=wh.find(w=>w.id===wid);
+    return{id:num,wid,cid,rid,items,total,repPct:w.repPct,commission:Math.round(total*w.repPct)/100,status,ts:Date.now()-ago*3600000,note:''};
+  };
+  const orders=[
+    ord(1001,'wh1','c1','r1',[0,4,7],[3,2,2],'done',50),
+    ord(1002,'wh1','c2','r1',[13,14],[2,3],'out',6),
+    ord(1003,'wh2','c3','r2',[0,2],[2,1],'new',1)
+  ];
+  return{users,wh,products,orders,nextOrder:1004,platformNote:'',v:1};
+}
+let DB=JSON.parse(localStorage.getItem(KEY)||'null')||seed();
+const save=()=>localStorage.setItem(KEY,JSON.stringify(DB));
+let S=JSON.parse(localStorage.getItem(KEY+'_s')||'{}'); // session {uid, tab}
+let cart={};let curW=null;let curCat='الكل';let q='';
+const saveS=()=>localStorage.setItem(KEY+'_s',JSON.stringify(S));
+const me=()=>DB.users.find(u=>u.id===S.uid);
+const U=id=>DB.users.find(u=>u.id===id)||{name:'-'};
+const W=id=>DB.wh.find(w=>w.id===id)||{name:'-'};
+
+function toast(t){const e=document.createElement('div');e.className='toast';e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.remove(),2200)}
+function sheet(html){closeSheet();const d=document.createElement('div');d.className='sheetbg';d.id='sheet';d.innerHTML='<div class="sheet">'+html+'</div>';d.addEventListener('click',e=>{if(e.target===d)closeSheet()});document.body.appendChild(d)}
+function closeSheet(){const s=document.getElementById('sheet');if(s)s.remove()}
+const fmtDate=ts=>new Date(ts).toLocaleString('ar-EG',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});
+
+/* ---------- login ---------- */
+function loginView(){
+  const grp=(r,t)=>'<h3 style="margin-top:14px">'+t+'</h3>'+DB.users.filter(u=>u.role===r).map(u=>`<button class="demoacc" onclick="doLogin('${esc(u.user)}','${esc(u.pass)}')"><span style="font-size:26px">${r==='admin'?'🛡️':r==='warehouse'?'🏬':r==='rep'?'🧑‍💼':'🏪'}</span><span class="sp"><b>${esc(u.name)}</b><br><span class="mut">${esc(u.user)} / ${esc(u.pass)}</span></span><span class="mut">دخول ›</span></button>`).join('');
+  return `<div class="login"><div class="logo">📦</div><h2 style="text-align:center;font-size:30px;margin-bottom:0">جملة</h2><div style="text-align:center;font-weight:700;letter-spacing:3px;color:var(--g);margin-bottom:8px" dir="ltr">Gomla</div>
+  <p class="mut" style="text-align:center;margin-top:-6px">اطلب بضاعتك من مخزنك عن طريق مندوبك</p>
+  <div class="card"><div class="fld"><label>اسم المستخدم</label><input id="lu" autocomplete="username" autocapitalize="none" inputmode="latin"></div>
+  <div class="fld"><label>كلمة السر</label><input id="lp" type="password" autocomplete="current-password"></div>
+  <button class="btn" onclick="doLogin(lu.value.trim(),lp.value)">دخول</button></div>
+  <div class="demo" style="border-radius:10px;margin-bottom:6px">نسخة تجريبية: اضغط على أي حساب للدخول، وبدّل بين الأدوار من زر «خروج»</div>
+  ${grp('admin','الإدارة (لوحة كل شيء)')}${grp('warehouse','مخزن (صاحب المخزن)')}${grp('rep','مندوب')}${grp('customer','عميل (صاحب محل)')}</div>`;
+}
+function doLogin(u,p){const x=DB.users.find(x=>x.user.toLowerCase()===u.toLowerCase()&&x.pass===p);if(!x){toast('اسم المستخدم أو كلمة السر غلط');return}
+  S={uid:x.id,tab:x.role==='customer'?'shop':x.role==='admin'?'dash':'orders'};saveS();cart={};curW=null;curCat='الكل';q='';render()}
+function logout(){S={};saveS();render();scrollTo(0,0)}
+
+/* ---------- shell ---------- */
+function render(){
+  const app=document.getElementById('app');const u=me();
+  if(!u){app.innerHTML=loginView();return}
+  const role=u.role;
+  const tabs={admin:[['dash','📊','الرئيسية'],['orders','📥','الطلبات'],['areps','🧑‍💼','المندوبين'],['ents','🏬','المخازن والعملاء']],warehouse:[['orders','📥','الطلبات'],['products','📦','المنتجات'],['reps','🧑‍💼','المندوبين'],['settings','⚙️','الإعدادات']],
+    rep:[['orders','📥','الطلبات'],['custs','🏪','عملائي'],['comm','💰','عمولتي']],
+    customer:[['shop','🛒','المتجر'],['myorders','🧾','طلباتي']]}[role];
+  if(!tabs.find(t=>t[0]===S.tab))S.tab=tabs[0][0];
+  const sub=role==='admin'?'مدير المنصة':role==='warehouse'?'صاحب مخزن':role==='rep'?'مندوب مبيعات':'عميل';
+  const badge=newCount(u);
+  app.innerHTML=`<header><div class="t"><b>${esc(u.name)}</b><small>${sub}</small></div><span class="brand">جملة <span dir="ltr" style="font-weight:600;opacity:.9">Gomla</span></span><button onclick="logout()">خروج ⎋</button></header>
+  <div class="demo">نسخة تجريبية - بيانات وأسعار تجريبية</div><main id="main"></main>
+  ${role==='customer'&&S.tab==='shop'&&cartCount()?cartBar():''}
+  <nav>${tabs.map(t=>`<button class="${S.tab===t[0]?'on':''}" onclick="go('${t[0]}')"><span class="i">${t[1]}</span>${t[2]}${t[0]==='orders'&&badge?`<span class="bd">${n(badge)}</span>`:''}</button>`).join('')}</nav>`;
+  const v={dash:dashView,areps:adminReps,ents:entsView,orders:ordersView,products:productsView,settings:settingsView,reps:repsView,custs:custsView,comm:commView,shop:shopView,myorders:ordersView}[S.tab];
+  document.getElementById('main').innerHTML=v(u);
+}
+const go=t=>{S.tab=t;saveS();render();scrollTo(0,0)};
+function newCount(u){return DB.orders.filter(o=>o.status==='new'&&(u.role==='admin'||(u.role==='warehouse'?o.wid===u.wid:u.role==='rep'?o.rid===u.id:false))).length}
+function myOrders(u){return DB.orders.filter(o=>u.role==='admin'||(u.role==='warehouse'?o.wid===u.wid:u.role==='rep'?o.rid===u.id:o.cid===u.id)).sort((a,b)=>b.ts-a.ts)}
+
+/* ---------- orders (all roles) ---------- */
+function ordersView(u){
+  const list=myOrders(u);const open=list.filter(o=>o.status!=='done'&&o.status!=='cancel').length;
+  const adm=u.role==='admin';const stats=u.role==='customer'?'':`<div class="stat"><div><span class="mut">طلبات مفتوحة</span><b>${n(open)}</b></div><div><span class="mut">${u.role==='rep'?'عمولتي المتوقعة':adm?'إجمالي العمولات':'إجمالي المبيعات'}</span><b>${money(u.role==='rep'||adm?list.filter(o=>o.status!=='cancel').reduce((s,o)=>s+o.commission,0):list.filter(o=>o.status!=='cancel').reduce((s,o)=>s+o.total,0))}</b></div></div>`;
+  return `<h2>${u.role==='customer'?'طلباتي':'الطلبات'}</h2>${stats}`+(list.length?list.map(o=>orderCard(o,u)).join(''):'<div class="empty">مفيش طلبات لسه</div>');
+}
+function orderCard(o,u){
+  const who=u.role==='admin'?`${U(o.cid).name} • ${W(o.wid).name} • مندوب: ${U(o.rid).name}`:u.role==='warehouse'?`${U(o.cid).name} • مندوب: ${U(o.rid).name}`:u.role==='rep'?`${U(o.cid).name} • ${W(o.wid).name}`:W(o.wid).name;
+  return `<div class="card" onclick="orderSheet(${o.id})"><div class="row"><b>طلب #${n(o.id)}</b><span class="sp"></span><span class="tag s-${o.status}">${stLabel(o.status)}</span></div>
+  <div class="mut" style="margin:4px 0">${esc(who)}</div>
+  <div class="row"><span class="mut">${n(o.items.length)} صنف • ${fmtDate(o.ts)}</span><span class="sp"></span><b>${money(o.total)}</b></div>
+  ${u.role==='rep'||u.role==='admin'?`<div class="mut" style="margin-top:4px">${u.role==='admin'?'عمولة '+esc(U(o.rid).name)+' ('+n(o.repPct,1)+'٪)':'عمولتك'}: <b style="color:var(--g2)">${money(o.commission)}</b> ${o.status==='done'?'(مستحقة)':'(بعد التسليم)'}</div>`:''}</div>`;
+}
+function orderSheet(id){
+  const o=DB.orders.find(x=>x.id===id);const u=me();if(!o)return;
+  const idx=ST.findIndex(s=>s[0]===o.status);
+  const steps=o.status==='cancel'?'':`<div class="steps">${ST.map((s,i)=>`<i class="${i<=idx?'on':''}"></i>`).join('')}</div>`;
+  const canMove=(u.role==='warehouse'||u.role==='rep'||u.role==='admin')&&o.status!=='done'&&o.status!=='cancel';
+  const nxt=ST[idx+1];
+  const plat=o.platPct?`<div class="row"><span>رسوم المنصة (${n(o.platPct,1)}٪)</span><span class="sp"></span><span>${money(o.total*o.platPct/100)}</span></div>`:'';
+  sheet(`<div class="row"><h2 style="margin:0">طلب #${n(o.id)}</h2><span class="sp"></span><span class="tag s-${o.status}">${stLabel(o.status)}</span></div>${steps}
+  <div class="mut">العميل: <b>${esc(U(o.cid).name)}</b>${U(o.cid).phone?' • '+esc(U(o.cid).phone):''}<br>المخزن: <b>${esc(W(o.wid).name)}</b><br>المندوب: <b>${esc(U(o.rid).name)}</b><br>${fmtDate(o.ts)}</div><hr style="border:0;border-top:1px solid var(--bd)">
+  ${o.items.map(i=>`<div class="row" style="padding:5px 0"><span class="sp">${esc(i.name)}<br><span class="mut">${n(i.qty)} ${esc(i.unit)} × ${money(i.price)}</span></span><b>${money(i.qty*i.price)}</b></div>`).join('')}
+  <hr style="border:0;border-top:1px solid var(--bd)"><div class="row"><b>الإجمالي</b><span class="sp"></span><b style="font-size:18px">${money(o.total)}</b></div>
+  ${u.role!=='customer'?`<div class="row" style="margin-top:6px"><span>عمولة المندوب (${n(o.repPct,1)}٪)</span><span class="sp"></span><b style="color:var(--g2)">${money(o.commission)}</b></div>`:''}${u.role==='warehouse'||u.role==='admin'?plat:''}
+  ${o.note?`<div class="card" style="margin-top:8px">ملاحظة: ${esc(o.note)}</div>`:''}
+  <div style="margin-top:14px;display:grid;gap:8px">
+  ${canMove&&nxt?`<button class="btn" onclick="setStatus(${o.id},'${nxt[0]}')">نقل إلى: ${nxt[1]}</button>`:''}
+  ${((canMove)||(u.role==='customer'&&o.status==='new'))?`<button class="btn red" onclick="if(confirm('إلغاء الطلب؟'))setStatus(${o.id},'cancel')">إلغاء الطلب</button>`:''}
+  <button class="btn out" onclick="closeSheet()">إغلاق</button></div>`);
+}
+function setStatus(id,s){const o=DB.orders.find(x=>x.id===id);o.status=s;save();closeSheet();render();toast('تم: '+stLabel(s))}
+
+/* ---------- warehouse: products ---------- */
+function productsView(u){
+  const ps=DB.products.filter(p=>p.wid===u.wid);
+  return `<div class="row"><h2 class="sp">منتجاتي (${n(ps.length)})</h2><button class="btn sm" onclick="prodForm()">+ منتج</button></div><div class="mut" style="margin:-6px 2px 10px">المنتجات دي ظاهرة لعملائك بس. المخازن التانية مش بتشوفها.</div>`+
+  CATS.map(c=>{const l=ps.filter(p=>p.cat===c);return l.length?`<h3 style="margin:12px 2px 6px">${c}</h3>`+l.map(p=>`<div class="card row" onclick="prodForm('${p.id}')">${pimg(p)}<div class="sp"><b>${esc(p.name)}</b><div class="mut">${money(p.price)} / ${esc(p.unit)}</div></div>${p.inStock?'':'<span class="tag s-cancel">نفذ</span>'}</div>`).join(''):''}).join('');
+}
+const pimg=p=>`<div class="pimg" style="background-color:${p.color||'#eee'};${p.img?`background-image:url('${p.img}')`:''}">${p.img?'':p.icon||'📦'}</div>`;
+let tmpImg='';
+function prodForm(id){
+  const p=id?DB.products.find(x=>x.id===id):{name:'',cat:'بسكويت',price:'',unit:'كرتونة',icon:'📦',color:'#e5e7eb',img:'',inStock:true};tmpImg=p.img||'';
+  sheet(`<h2>${id?'تعديل منتج':'منتج جديد'}</h2>
+  <div class="fld"><label>صورة المنتج</label><div class="row"><div id="pv">${pimg({...p,img:tmpImg})}</div><label class="btn out sm" style="margin:0">📷 التقاط / اختيار صورة<input type="file" accept="image/*" style="display:none" onchange="pickImg(this)"></label></div></div>
+  <div class="fld"><label>اسم المنتج</label><input id="f_name" value="${esc(p.name)}"></div>
+  <div class="fld"><label>القسم</label><select id="f_cat">${CATS.map(c=>`<option ${c===p.cat?'selected':''}>${c}</option>`).join('')}</select></div>
+  <div class="row"><div class="fld sp"><label>السعر (ج.م)</label><input id="f_price" type="number" inputmode="decimal" value="${esc(p.price)}"></div>
+  <div class="fld sp"><label>الوحدة</label><select id="f_unit">${['كرتونة','علبة','كيس','برطمان','قطعة','دستة'].map(c=>`<option ${c===p.unit?'selected':''}>${c}</option>`).join('')}</select></div></div>
+  <div class="fld"><label><input type="checkbox" id="f_stock" ${p.inStock?'checked':''} style="width:auto"> متوفر في المخزن</label></div>
+  <div style="display:grid;gap:8px"><button class="btn" onclick="saveProd('${id||''}')">حفظ</button>
+  ${id?`<button class="btn red" onclick="if(confirm('حذف المنتج؟')){DB.products=DB.products.filter(x=>x.id!=='${id}');save();closeSheet();render()}">حذف</button>`:''}
+  <button class="btn out" onclick="closeSheet()">إلغاء</button></div>`);
+}
+function pickImg(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');const s=Math.min(1,320/Math.max(im.width,im.height));c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);tmpImg=c.toDataURL('image/jpeg',.7);document.getElementById('pv').innerHTML=pimg({img:tmpImg,color:'#eee'})};im.src=r.result};r.readAsDataURL(f)}
+function saveProd(id){
+  const name=f_name.value.trim(),price=parseFloat(f_price.value);
+  if(!name||!(price>0)){toast('اكتب الاسم والسعر');return}
+  const u=me();const d={name,cat:f_cat.value,price,unit:f_unit.value,inStock:f_stock.checked,img:tmpImg};
+  if(id)Object.assign(DB.products.find(x=>x.id===id),d);else DB.products.push({id:uid(),wid:u.wid,icon:'📦',color:'#e5e7eb',...d});
+  save();closeSheet();render();toast('تم الحفظ')
+}
+/* ---------- warehouse: settings ---------- */
+function settingsView(u){
+  const w=W(u.wid);
+    return `<h2>إعدادات المخزن</h2><div class="card"><h3>${esc(w.name)}</h3>
+  <div class="ph">⚠️ أرقام تجريبية. النسب دي لسه قيد الاتفاق وممكن تتغير في أي وقت.</div>
+  <div class="fld"><label>عمولة المندوب على كل طلب (٪)</label><input id="s_rep" type="number" inputmode="decimal" step="0.1" value="${w.repPct}"></div>
+  <div class="fld"><label>رسوم المنصة (٪) - قيد التفاوض</label><input id="s_plat" type="number" inputmode="decimal" step="0.1" value="${w.platPct}"></div>
+  <button class="btn" onclick="saveSet('${w.id}')">حفظ</button><div class="mut" style="margin-top:8px">التغيير يسري على الطلبات الجديدة فقط.</div></div>
+`;
+}
+function saveSet(id){const w=W(id);w.repPct=Math.max(0,parseFloat(s_rep.value)||0);w.platPct=Math.max(0,parseFloat(s_plat.value)||0);save();toast('تم الحفظ')}
+
+function repsView(u){
+  const reps=DB.users.filter(r=>r.role==='rep'&&(r.wids||[]).includes(u.wid));
+  return `<div class="row"><h2 class="sp">المندوبين (${n(reps.length)})</h2><button class="btn sm" onclick="repForm()">+ مندوب</button></div><div class="mut" style="margin:-6px 2px 10px">كل مندوب له حساب وعملاء وعمولة مستقلة. هنا بتشوف طلباتهم من مخزنك بس.</div>`+reps.map(r=>{
+    const cs=DB.users.filter(c=>c.rep===r.id);const os=DB.orders.filter(o=>o.rid===r.id&&o.wid===u.wid&&o.status!=='cancel');
+    const due=os.filter(o=>o.status==='done').reduce((s,o)=>s+o.commission,0),pend=os.filter(o=>o.status!=='done').reduce((s,o)=>s+o.commission,0);
+    return `<div class="card"><b>🧑‍💼 ${esc(r.name)}</b><div class="mut">${esc(r.phone||'')} • دخول: ${esc(r.user)}</div>
+    <div class="mut" style="margin-top:4px">${n(cs.length)} عميل • ${n(os.length)} طلب • مبيعات ${money(os.reduce((s,o)=>s+o.total,0))}</div>
+    <div class="mut">عمولة مستحقة: <b style="color:var(--g2)">${money(due)}</b> • متوقعة: <b>${money(pend)}</b></div></div>`}).join('');
+}
+function repForm(){
+  sheet(`<h2>إضافة مندوب</h2><div class="fld"><label>اسم المندوب</label><input id="r_name"></div><div class="fld"><label>رقم التليفون</label><input id="r_phone" type="tel" inputmode="numeric"></div>
+  <div class="mut" style="margin-bottom:10px">اسم المستخدم هو رقم التليفون وكلمة السر ١٢٣٤.</div>
+  <div style="display:grid;gap:8px"><button class="btn" onclick="saveRep()">إضافة</button><button class="btn out" onclick="closeSheet()">إلغاء</button></div>`);
+}
+function saveRep(){const name=r_name.value.trim(),ph=r_phone.value.replace(/\D/g,'');if(!name||ph.length<8){toast('اكتب الاسم والتليفون');return}
+  if(DB.users.some(x=>x.user===ph)){toast('الرقم مسجل');return}
+  DB.users.push({id:'r'+uid(),role:'rep',name,user:ph,pass:'1234',phone:ph,wids:[me().wid]});save();closeSheet();render();toast('تمت الإضافة')}
+/* ---------- rep ---------- */
+function custsView(u){
+  const cs=DB.users.filter(c=>c.rep===u.id);
+  return `<div class="row"><h2 class="sp">عملائي (${n(cs.length)})</h2><button class="btn sm" onclick="custForm()">+ عميل جديد</button></div>`+
+  (cs.length?cs.map(c=>{const os=DB.orders.filter(o=>o.cid===c.id&&o.status!=='cancel');return `<div class="card"><b>🏪 ${esc(c.name)}</b><div class="mut">${esc(c.owner||'')} • ${esc(c.phone||'')}<br>${esc(c.area||'')}</div>
+  <div class="row" style="margin-top:6px"><span class="mut">${n(os.length)} طلب • ${money(os.reduce((s,o)=>s+o.total,0))}</span><span class="sp"></span><span class="mut">دخول: <b>${esc(c.user)}</b></span></div></div>`}).join(''):'<div class="empty">سجّل أول عميل لك</div>');
+}
+function custForm(){
+  sheet(`<h2>تسجيل عميل جديد</h2>
+  <div class="fld"><label>اسم المحل</label><input id="c_name"></div>
+  <div class="fld"><label>اسم صاحب المحل</label><input id="c_owner"></div>
+  <div class="fld"><label>رقم التليفون</label><input id="c_phone" type="tel" inputmode="numeric"></div>
+  <div class="fld"><label>المنطقة / العنوان</label><input id="c_area"></div>
+  <div class="mut" style="margin-bottom:10px">هيتعمل له حساب تلقائي: اسم المستخدم هو رقم التليفون وكلمة السر ١٢٣٤ (يغيّرها بعدين).</div>
+  <div style="display:grid;gap:8px"><button class="btn" onclick="saveCust()">تسجيل العميل</button><button class="btn out" onclick="closeSheet()">إلغاء</button></div>`);
+}
+function saveCust(){
+  const name=c_name.value.trim(),phone=c_phone.value.replace(/\D/g,'');
+  if(!name||phone.length<8){toast('اكتب اسم المحل ورقم التليفون');return}
+  if(DB.users.some(x=>x.user===phone)){toast('الرقم ده مسجل بالفعل على المنصة');return}
+  DB.users.push({id:'c'+uid(),role:'customer',name,owner:c_owner.value.trim(),user:phone,pass:'1234',phone,rep:me().id,area:c_area.value.trim()});
+  save();closeSheet();render();toast('تم تسجيل العميل')
+}
+function commView(u){
+  const os=DB.orders.filter(o=>o.rid===u.id&&o.status!=='cancel');
+  const done=os.filter(o=>o.status==='done'),pend=os.filter(o=>o.status!=='done');
+  const sum=a=>a.reduce((s,o)=>s+o.commission,0);
+  return `<h2>عمولتي</h2><div class="ph">النسبة تجريبية ويحددها كل مخزن. شكل العمولة النهائي لسه قيد الاتفاق.</div>
+  <div class="stat"><div><span class="mut">مستحقة (تم التسليم)</span><b>${money(sum(done))}</b></div><div><span class="mut">متوقعة (طلبات مفتوحة)</span><b>${money(sum(pend))}</b></div></div>`+
+  (os.length?os.sort((a,b)=>b.ts-a.ts).map(o=>`<div class="card row" onclick="orderSheet(${o.id})"><div class="sp"><b>#${n(o.id)} • ${esc(U(o.cid).name)}</b><div class="mut">${esc(W(o.wid).name)} • طلب ${money(o.total)} × ${n(o.repPct,1)}٪</div></div><div style="text-align:left"><b style="color:var(--g2)">${money(o.commission)}</b><br><span class="tag s-${o.status}">${stLabel(o.status)}</span></div></div>`).join(''):'<div class="empty">مفيش عمولات لسه</div>');
+}
+
+/* ---------- customer ---------- */
+const cartCount=()=>Object.values(cart).reduce((s,x)=>s+x,0);
+function cartTotal(){return Object.entries(cart).reduce((s,[id,q])=>{const p=DB.products.find(x=>x.id===id);return s+(p?p.price*q:0)},0)}
+function cartBar(){return `<div class="cartbar"><button class="btn" onclick="cartSheet()">🛒 السلة (${n(cartCount())} صنف) • ${money(cartTotal())} ›</button></div>`}
+function shopView(u){
+  if(!curW)curW=DB.wh[0].id;
+  const ps=DB.products.filter(p=>p.wid===curW&&(curCat==='الكل'||p.cat===curCat)&&(!q||p.name.includes(q)));
+  const rep=U(u.rep);
+  return `<div class="card" style="background:#ecfdf5">مندوبك: <b>${esc(rep.name)}</b>${rep.phone?' • '+esc(rep.phone):''}</div>
+  <div class="chips">${DB.wh.map(w=>`<button class="chip ${w.id===curW?'on':''}" onclick="setW('${w.id}')">${w.icon} ${esc(w.name)}</button>`).join('')}</div>
+  <div class="fld"><input id="srch" placeholder="🔎 ابحث عن صنف" value="${esc(q)}" oninput="q=this.value;partial()"></div>
+  <div class="chips">${['الكل',...CATS].map(c=>`<button class="chip ${c===curCat?'on':''}" onclick="curCat='${c}';render()">${c}</button>`).join('')}</div>
+  <div class="grid" id="pgrid">${gridHtml(ps)}</div>`;
+}
+function gridHtml(ps){return ps.length?ps.map(p=>`<div class="pc">${pimg(p)}<b>${esc(p.name)}</b><span class="pr">${money(p.price)} <span class="mut">/ ${esc(p.unit)}</span></span>${p.inStock?(cart[p.id]?`<div class="qty"><button onclick="chg('${p.id}',1)">+</button><span>${n(cart[p.id])}</span><button onclick="chg('${p.id}',-1)">−</button></div>`:`<button class="btn sm" style="width:100%" onclick="chg('${p.id}',1)">+ أضف</button>`):'<span class="tag s-cancel" style="text-align:center">نفذ</span>'}</div>`).join(''):'<div class="empty" style="grid-column:1/3">مفيش أصناف</div>'}
+function partial(){const ps=DB.products.filter(p=>p.wid===curW&&(curCat==='الكل'||p.cat===curCat)&&(!q||p.name.includes(q)));document.getElementById('pgrid').innerHTML=gridHtml(ps)}
+function setW(id){if(id!==curW&&cartCount()&&!confirm('السلة الحالية هتتفضى لأنك بتغيّر المخزن. تكمل؟'))return;if(id!==curW)cart={};curW=id;render()}
+function chg(id,d){cart[id]=Math.max(0,(cart[id]||0)+d);if(!cart[id])delete cart[id];const sc=scrollY;render();scrollTo(0,sc);if(document.getElementById('sheet'))cartSheet()}
+function cartSheet(){
+  const items=Object.entries(cart).map(([id,qt])=>({p:DB.products.find(x=>x.id===id),q:qt})).filter(x=>x.p);
+  if(!items.length){closeSheet();return}
+  const w=W(curW);
+  sheet(`<h2>سلة الطلب - ${esc(w.name)}</h2>${items.map(({p,q})=>`<div class="row" style="padding:6px 0">${pimg(p)}<div class="sp"><b style="font-size:14.5px">${esc(p.name)}</b><div class="mut">${money(p.price)} / ${esc(p.unit)}</div></div><div class="qty" style="width:112px"><button onclick="chg('${p.id}',1)">+</button><span>${n(q)}</span><button onclick="chg('${p.id}',-1)">−</button></div></div>`).join('')}
+  <div class="row" style="margin:10px 0"><b>الإجمالي</b><span class="sp"></span><b style="font-size:19px">${money(cartTotal())}</b></div>
+  <div class="fld"><label>ملاحظة (اختياري)</label><input id="o_note" placeholder="مثال: التوصيل بعد العصر"></div>
+  <div class="mut" style="margin-bottom:10px">الدفع عند الاستلام. الطلب هيوصل للمخزن وللمندوب ${esc(U(me().rep).name)}.</div>
+  <div style="display:grid;gap:8px"><button class="btn" onclick="placeOrder()">تأكيد الطلب</button><button class="btn out" onclick="closeSheet()">رجوع</button></div>`);
+}
+function placeOrder(){
+  const u=me(),w=W(curW);
+  const items=Object.entries(cart).map(([id,qt])=>{const p=DB.products.find(x=>x.id===id);return p&&{pid:p.id,name:p.name,price:p.price,unit:p.unit,qty:qt}}).filter(Boolean);
+  if(!items.length)return;
+  const total=items.reduce((s,i)=>s+i.price*i.qty,0);
+  const o={id:DB.nextOrder++,wid:w.id,cid:u.id,rid:u.rep,items,total,repPct:w.repPct,platPct:w.platPct,commission:Math.round(total*w.repPct)/100,status:'new',ts:Date.now(),note:(document.getElementById('o_note')||{}).value||''};
+  DB.orders.push(o);save();cart={};closeSheet();S.tab='myorders';saveS();render();toast('تم إرسال الطلب ✅');setTimeout(()=>orderSheet(o.id),300)
+}
+
+/* ---------- admin ---------- */
+const act=o=>o.status!=='cancel';
+function dashView(u){
+  const os=DB.orders.filter(act),done=os.filter(o=>o.status==='done');
+  const sum=(a,f)=>a.reduce((s,o)=>s+f(o),0);
+  const due=sum(done,o=>o.commission),pend=sum(os.filter(o=>o.status!=='done'),o=>o.commission),plat=sum(os,o=>o.total*(o.platPct||0)/100);
+  const reps=DB.users.filter(x=>x.role==='rep');
+  return `<h2>لوحة التحكم</h2>
+  <div class="stat"><div><span class="mut">كل الطلبات</span><b>${n(os.length)}</b></div><div><span class="mut">إجمالي المبيعات</span><b>${money(sum(os,o=>o.total))}</b></div>
+  <div><span class="mut">عمولات مستحقة</span><b>${money(due)}</b></div><div><span class="mut">عمولات متوقعة</span><b>${money(pend)}</b></div>
+  <div><span class="mut">مخازن / مندوبين</span><b>${n(DB.wh.length)} / ${n(reps.length)}</b></div><div><span class="mut">عملاء</span><b>${n(DB.users.filter(x=>x.role==='customer').length)}</b></div></div>
+  <div class="ph">رسوم المنصة: ${money(plat)} (نسبة تجريبية صفر حالياً، قيد التفاوض مع المخازن)</div>
+  <h3>العمولات حسب المندوب</h3><div class="card">${repTable(reps)}</div>
+  <h3>آخر الطلبات</h3>${myOrders(u).slice(0,4).map(o=>orderCard(o,u)).join('')}`;
+}
+function repTable(reps){
+  return `<table style="width:100%;border-collapse:collapse;font-size:14px"><tr class="mut"><td>المندوب</td><td>مبيعات</td><td>مستحقة</td><td>متوقعة</td></tr>`+reps.map(r=>{const os=DB.orders.filter(o=>o.rid===r.id&&act(o));return `<tr style="border-top:1px solid var(--bd)"><td style="padding:7px 0"><b>${esc(r.name)}</b></td><td>${money(os.reduce((s,o)=>s+o.total,0))}</td><td><b style="color:var(--g2)">${money(os.filter(o=>o.status==='done').reduce((s,o)=>s+o.commission,0))}</b></td><td>${money(os.filter(o=>o.status!=='done').reduce((s,o)=>s+o.commission,0))}</td></tr>`}).join('')+'</table>';
+}
+function adminReps(u){
+  return `<h2>المندوبين</h2>`+DB.users.filter(r=>r.role==='rep').map(r=>{
+    const cs=DB.users.filter(c=>c.rep===r.id),os=DB.orders.filter(o=>o.rid===r.id&&act(o));
+    return `<div class="card"><b>🧑‍💼 ${esc(r.name)}</b><div class="mut">${esc(r.phone||'')} • مخازن: ${(r.wids||[]).map(w=>esc(W(w).name)).join('، ')}</div>
+    <div class="mut" style="margin:4px 0">${n(cs.length)} عميل: ${cs.map(c=>esc(c.name)).join('، ')||'-'}</div>
+    <div class="row"><span>${n(os.length)} طلب • ${money(os.reduce((s,o)=>s+o.total,0))}</span><span class="sp"></span><span>عمولة: <b style="color:var(--g2)">${money(os.reduce((s,o)=>s+o.commission,0))}</b></span></div>
+    ${os.map(o=>`<div class="row mut" style="border-top:1px solid var(--bd);margin-top:6px;padding-top:6px" onclick="orderSheet(${o.id})"><span>#${n(o.id)} • ${money(o.total)} × ${n(o.repPct,1)}٪</span><span class="sp"></span><b>${money(o.commission)}</b></div>`).join('')}</div>`}).join('');
+}
+function entsView(u){
+  return `<h2>المخازن</h2><div class="ph">نسب العمولة ورسوم المنصة تجريبية وتتغير من هنا (تسري على الطلبات الجديدة).</div>`+DB.wh.map(w=>{
+    const os=DB.orders.filter(o=>o.wid===w.id&&act(o));
+    return `<div class="card"><b>${w.icon} ${esc(w.name)}</b><div class="mut">${n(DB.products.filter(p=>p.wid===w.id).length)} منتج • ${n(os.length)} طلب • ${money(os.reduce((s,o)=>s+o.total,0))}</div>
+    <div class="row" style="margin-top:8px"><div class="fld sp" style="margin:0"><label>عمولة المندوب ٪</label><input id="ar_${w.id}" type="number" step="0.1" inputmode="decimal" value="${w.repPct}"></div><div class="fld sp" style="margin:0"><label>رسوم المنصة ٪</label><input id="ap_${w.id}" type="number" step="0.1" inputmode="decimal" value="${w.platPct}"></div></div>
+    <button class="btn sm" style="margin-top:8px" onclick="admSet('${w.id}')">حفظ</button></div>`}).join('')+
+  `<h2 style="margin-top:16px">العملاء</h2>`+DB.users.filter(c=>c.role==='customer').map(c=>`<div class="card"><b>🏪 ${esc(c.name)}</b><div class="mut">${esc(c.area||'')} • مندوب: ${esc(U(c.rep).name)} • ${n(DB.orders.filter(o=>o.cid===c.id&&act(o)).length)} طلب</div></div>`).join('');
+}
+function admSet(id){const w=W(id);w.repPct=Math.max(0,parseFloat(document.getElementById('ar_'+id).value)||0);w.platPct=Math.max(0,parseFloat(document.getElementById('ap_'+id).value)||0);save();toast('تم الحفظ')}
+render();
+</script>
+</body>
+</html>
