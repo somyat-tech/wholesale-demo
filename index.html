@@ -31,6 +31,7 @@ h2{font-size:18px;margin:4px 2px 10px}h3{font-size:16px;margin:0 0 6px}
 .btn.red{background:#fff;color:var(--red);border:1.5px solid var(--red)}.btn:disabled{opacity:.45}
 .fld{margin-bottom:10px}.fld label{display:block;font-size:13.5px;color:var(--mut);margin-bottom:4px}
 .fld input,.fld select,.fld textarea{width:100%;padding:11px;border:1.5px solid var(--bd);border-radius:10px;background:#fff}
+.flt select{padding:9px 6px;font-size:13px}
 .tag{display:inline-block;border-radius:20px;padding:3px 10px;font-size:12.5px;font-weight:700}
 .s-new{background:#dbeafe;color:#1e40af}.s-prep{background:#fef3c7;color:#92400e}.s-out{background:#ede9fe;color:#5b21b6}.s-done{background:#dcfce7;color:#166534}.s-cancel{background:#fee2e2;color:#991b1b}
 .pimg{width:58px;height:58px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:30px;flex:none;overflow:hidden;background-size:cover;background-position:center}
@@ -123,7 +124,9 @@ let DB=JSON.parse(localStorage.getItem(KEY)||'null')||seed();
 if(!DB.settings)DB=seed();
 const save=()=>localStorage.setItem(KEY,JSON.stringify(DB));
 let S=JSON.parse(localStorage.getItem(KEY+'_s')||'{}'); // session {uid, tab}
-let cart={};let curCat='الكل';let q='';
+let cart={};let curCat='الكل';
+let oFl={q:'',st:'',rep:'',sort:'new'};
+let pFl={q:'',cat:'الكل',stock:''};let q='';
 const saveS=()=>localStorage.setItem(KEY+'_s',JSON.stringify(S));
 const me=()=>DB.users.find(u=>u.id===S.uid);
 const U=id=>DB.users.find(u=>u.id===id)||{name:'-'};
@@ -178,8 +181,24 @@ function myOrders(u){return DB.orders.filter(o=>u.role==='admin'||(u.role==='rep
 function ordersView(u){
   const list=myOrders(u);const open=list.filter(o=>o.status!=='done'&&o.status!=='cancel').length;
   const adm=u.role==='admin';const stats=u.role==='customer'?'':`<div class="stat"><div><span class="mut">طلبات مفتوحة</span><b>${n(open)}</b></div><div><span class="mut">${u.role==='rep'?'عمولتي المتوقعة':adm?'إجمالي العمولات':'إجمالي المبيعات'}</span><b>${money(list.filter(o=>o.status!=='cancel').reduce((s,o)=>s+(adm||u.role==='rep'?o.commission:o.total),0))}</b></div></div>`;
-  return `<h2>${u.role==='customer'?'طلباتي':'الطلبات'}</h2>${stats}`+(list.length?list.map(o=>orderCard(o,u)).join(''):'<div class="empty">مفيش طلبات لسه</div>');
+  if(u.role==='customer')return `<h2>طلباتي</h2>`+(list.length?list.map(o=>orderCard(o,u)).join(''):'<div class="empty">مفيش طلبات لسه</div>');
+  const reps=DB.users.filter(r=>r.role==='rep');
+  const bar=`<div class="fld"><input placeholder="🔎 رقم الطلب أو اسم العميل أو التليفون" value="${esc(oFl.q)}" oninput="oFl.q=this.value;oPartial()"></div>
+  <div class="row flt" style="gap:6px;margin-bottom:10px"><div class="fld sp" style="margin:0"><select onchange="oFl.st=this.value;oPartial()"><option value="">كل الحالات</option>${[...ST,['cancel','ملغي']].map(x=>`<option value="${x[0]}" ${oFl.st===x[0]?'selected':''}>${x[1]}</option>`).join('')}</select></div>
+  ${adm?`<div class="fld sp" style="margin:0"><select onchange="oFl.rep=this.value;oPartial()"><option value="">كل المندوبين</option>${reps.map(r=>`<option value="${r.id}" ${oFl.rep===r.id?'selected':''}>${esc(r.name)}</option>`).join('')}</select></div>`:''}
+  <div class="fld sp" style="margin:0"><select onchange="oFl.sort=this.value;oPartial()"><option value="new" ${oFl.sort==='new'?'selected':''}>الأحدث</option><option value="old" ${oFl.sort==='old'?'selected':''}>الأقدم</option><option value="top" ${oFl.sort==='top'?'selected':''}>الأعلى مبلغًا</option></select></div></div>`;
+  return `<h2>الطلبات</h2>${stats}${bar}<div id="olist">${ordersListHtml(u)}</div>`;
 }
+function ordQ(x){return (x||'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).trim()}
+function ordersListHtml(u){
+  let list=myOrders(u);const qq=ordQ(oFl.q);
+  if(oFl.st)list=list.filter(o=>o.status===oFl.st);
+  if(u.role==='admin'&&oFl.rep)list=list.filter(o=>o.rid===oFl.rep);
+  if(qq)list=list.filter(o=>String(o.id).includes(qq)||U(o.cid).name.includes(oFl.q.trim())||ordQ(U(o.cid).phone||'').includes(qq));
+  if(oFl.sort==='old')list=[...list].reverse();else if(oFl.sort==='top')list=[...list].sort((a,b)=>b.total-a.total);
+  return list.length?list.map(o=>orderCard(o,u)).join(''):'<div class="empty">مفيش طلبات مطابقة</div>';
+}
+function oPartial(){const e=document.getElementById('olist');if(e)e.innerHTML=ordersListHtml(me())}
 function orderCard(o,u){
   const who=u.role==='admin'?`${U(o.cid).name} • مندوب: ${U(o.rid).name}`:u.role==='rep'?`${U(o.cid).name} • ${esc(U(o.cid).phone||'')}`:`طلبك عند مندوبك ${U(o.rid).name}`;
   return `<div class="card" onclick="orderSheet(${o.id})"><div class="row"><b>طلب #${n(o.id)}</b><span class="sp"></span><span class="tag s-${o.status}">${stLabel(o.status)}</span></div>
@@ -210,10 +229,20 @@ function setStatus(id,s){const o=DB.orders.find(x=>x.id===id);o.status=s;save();
 /* ---------- admin: products ---------- */
 function productsView(u){
   const ps=DB.products;
-  return `<div class="row"><h2 class="sp">المنتجات (${n(ps.length)})</h2><button class="btn sm" onclick="prodForm()">+ منتج</button></div><div class="mut" style="margin:-6px 2px 10px">المنتجات دي ظاهرة لكل العملاء على الموقع. أنت اللي بتضيفها وتعدّل أسعارها.</div>`+
-  CATS.map(c=>{const l=ps.filter(p=>p.cat===c);return l.length?`<h3 style="margin:12px 2px 6px">${c} (${n(l.length)})</h3>`+l.map(p=>`<div class="card row" onclick="prodForm('${p.id}')">${pimg(p)}<div class="sp"><b>${esc(p.name)}</b><div class="mut">${money(p.price)} / ${esc(p.unit)}</div></div>${p.inStock?'':'<span class="tag s-cancel">نفذ</span>'}</div>`).join(''):''}).join('')+
-  (ps.length?'':'<div class="empty">مفيش منتجات. اضغط «+ منتج»</div>');
+  const bar=`<div class="fld"><input placeholder="🔎 ابحث باسم المنتج" value="${esc(pFl.q)}" oninput="pFl.q=this.value;pPartial()"></div>
+  <div class="row flt" style="gap:6px;margin-bottom:10px"><div class="fld sp" style="margin:0"><select onchange="pFl.cat=this.value;pPartial()">${['الكل',...CATS].map(c=>`<option ${pFl.cat===c?'selected':''}>${c}</option>`).join('')}</select></div>
+  <div class="fld sp" style="margin:0"><select onchange="pFl.stock=this.value;pPartial()"><option value="" ${pFl.stock===''?'selected':''}>متاح وناقص</option><option value="in" ${pFl.stock==='in'?'selected':''}>متاح بس</option><option value="out" ${pFl.stock==='out'?'selected':''}>الناقص بس</option></select></div></div>`;
+  return `<div class="row"><h2 class="sp">المنتجات (${n(ps.length)})</h2><button class="btn sm" onclick="prodForm()">+ منتج</button></div><div class="mut" style="margin:-6px 2px 10px">المنتجات دي ظاهرة لكل العملاء على الموقع. أنت اللي بتضيفها وتعدّل أسعارها.</div>${bar}<div id="plist">${prodsListHtml()}</div>`;
 }
+function prodsListHtml(){
+  let ps=DB.products;const qq=pFl.q.trim();
+  if(qq)ps=ps.filter(p=>p.name.includes(qq));
+  if(pFl.cat!=='الكل')ps=ps.filter(p=>p.cat===pFl.cat);
+  if(pFl.stock==='in')ps=ps.filter(p=>p.inStock);else if(pFl.stock==='out')ps=ps.filter(p=>!p.inStock);
+  const body=CATS.map(c=>{const l=ps.filter(p=>p.cat===c);return l.length?`<h3 style="margin:12px 2px 6px">${c} (${n(l.length)})</h3>`+l.map(p=>`<div class="card row" onclick="prodForm('${p.id}')">${pimg(p)}<div class="sp"><b>${esc(p.name)}</b><div class="mut">${money(p.price)} / ${esc(p.unit)}</div></div>${p.inStock?'':'<span class="tag s-cancel">نفذ</span>'}</div>`).join(''):''}).join('');
+  return body||'<div class="empty">مفيش منتجات مطابقة</div>';
+}
+function pPartial(){const e=document.getElementById('plist');if(e)e.innerHTML=prodsListHtml()}
 const pimg=p=>`<div class="pimg" style="background-color:${p.color||'#eee'};${p.img?`background-image:url('${p.img}')`:''}">${p.img?'':p.icon||'📦'}</div>`;
 let tmpImg='';
 function prodForm(id){
