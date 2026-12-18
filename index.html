@@ -82,7 +82,7 @@ h1,h2,h3,h4{margin:0}
 .mh.plain .sub{opacity:1;color:var(--mut)}
 .blink{display:flex;align-items:center;gap:10px;cursor:pointer;border:0;background:none;padding:0;font:inherit;color:inherit;text-align:right;-webkit-tap-highlight-color:transparent;min-width:0}
 .blink:active{opacity:.78}
-.blink .bsub{font-size:11.5px;opacity:.85;margin-top:1px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.blink .bsub{font-size:11.5px;opacity:.85;margin-top:1px;font-weight:700;line-height:1.3;max-width:100%}
 .mh.plain .blink .bsub{opacity:1;color:var(--mut)}
 .side .brand.blink:hover b{color:var(--g)}
 .icobtn{width:42px;height:42px;border-radius:14px;background:rgba(255,255,255,.16);border:0;color:#fff;display:flex;align-items:center;justify-content:center;flex:none;position:relative}
@@ -437,7 +437,7 @@ function goLogin(hint){loginErr='';loginHint=hint||'';S.tab='login';saveS();clos
 function loginView(){
   const s=DB.settings,admin=loginMode==='admin';
   return `<div class="m" style="padding-bottom:40px">
-  <div class="mh" style="padding-bottom:64px"><div class="top"><div class="blink" role="link" tabindex="0" onclick="goBrandHome()" onkeydown="if(event.key==='Enter'||event.key===' ')goBrandHome()"><div class="lg"><img src="${LOGO}" alt="جملة"></div><div style="text-align:right"><div class="ttl">جملة <span style="font-weight:600;font-size:14px;opacity:.85">Gomla</span></div><div class="sub bsub">للتجارة الالكترونية والتوزيع</div></div></div></div>
+  <div class="mh" style="padding-bottom:64px"><div class="top"><div class="blink" role="link" tabindex="0" onclick="goBrandHome()" onkeydown="if(event.key==='Enter'||event.key===' ')goBrandHome()"><div class="lg"><img src="${LOGO}" alt=""></div><div style="text-align:right"><div class="ttl">جملة <span style="font-weight:600;font-size:14px;opacity:.85">Gomla</span></div><div class="sub bsub">للتجارة الالكترونية والتوزيع</div></div></div></div>
     <div class="greet">${admin?'دخول الإدارة':'تسجيل الدخول'}</div><div class="gsub">${admin?'الإدارة بس هي اللي بتدخل باسم المستخدم وكلمة السر.':'ادخل برقم الموبايل ومعاه كود الدخول اللي وصلك من مندوبك.'}</div></div>
   <div style="padding:0 14px">
     <div class="card" style="margin-top:-42px;position:relative;z-index:3;padding:18px">
@@ -559,7 +559,7 @@ function repHome(u){
   const gsub=newOrd?`عندك <b>${n(newOrd)}</b> أوردر جديد مستني تأكيد، و${n(cs.length)} عميل عندك.`
     :cs.length?`${n(cs.length)} عميل عندك، ومفيش أوردرات جديدة دلوقتي.`:`لسه مفيش عملاء عندك. ابدأ وسجّل أول عميل في منطقتك.`;
   return `<div class="mh"><div class="top">
-    <div class="blink" role="link" tabindex="0" onclick="goBrandHome()" onkeydown="if(event.key==='Enter'||event.key===' ')goBrandHome()"><div class="lg"><img src="${LOGO}" alt="جملة"></div><div style="text-align:right"><div class="ttl">جملة</div><div class="sub bsub">للتجارة الالكترونية والتوزيع</div></div></div>
+    <div class="blink" role="link" tabindex="0" onclick="goBrandHome()" onkeydown="if(event.key==='Enter'||event.key===' ')goBrandHome()"><div class="lg"><img src="${LOGO}" alt=""></div><div style="text-align:right"><div class="ttl">جملة</div><div class="sub bsub">للتجارة الالكترونية والتوزيع</div></div></div>
     <div class="sp"></div>
     <button class="icobtn" onclick="go('orders')">${ic('bell',20)}${newOrd?`<span class="bdg">${n(newOrd)}</span>`:''}</button>
     <button class="icobtn" onclick="go('account')">${ic('user',20)}</button></div>
@@ -791,11 +791,11 @@ function custHome(u){
   const cc=guest?0:cartCount();
   const head=guest
     ?`<div class="mh"><div class="top">
-    <div class="blink" role="link" tabindex="0" onclick="goBrandHome()" onkeydown="if(event.key==='Enter'||event.key===' ')goBrandHome()"><div class="lg"><img src="${LOGO}" alt="جملة"></div><div style="text-align:right"><div class="ttl">جملة</div><div class="sub bsub">للتجارة الالكترونية والتوزيع</div></div></div><div class="sp"></div>
+    <div class="blink" role="link" tabindex="0" onclick="goBrandHome()" onkeydown="if(event.key==='Enter'||event.key===' ')goBrandHome()"><div class="lg"><img src="${LOGO}" alt=""></div><div style="text-align:right"><div class="ttl">جملة</div><div class="sub bsub">للتجارة الالكترونية والتوزيع</div></div></div><div class="sp"></div>
     <button class="btn org sm" onclick="goLogin()">تسجيل الدخول</button></div>
     <div class="deliv" style="cursor:pointer" onclick="goLogin()">${ic('store',18)}<div class="sp"><div style="font-size:11.5px;opacity:.85;font-weight:600">بتتفرج على كتالوج الجملة</div>سجّل دخولك عشان تضيف للسلة وتطلب</div></div></div>`
     :`<div class="mh"><div class="top">
-    <div class="blink" role="link" tabindex="0" onclick="goBrandHome()" onkeydown="if(event.key==='Enter'||event.key===' ')goBrandHome()"><div class="lg"><img src="${LOGO}" alt="جملة"></div><div style="text-align:right"><div class="ttl">جملة</div><div class="sub bsub">للتجارة الالكترونية والتوزيع</div></div></div><div class="sp"></div>
+    <div class="blink" role="link" tabindex="0" onclick="goBrandHome()" onkeydown="if(event.key==='Enter'||event.key===' ')goBrandHome()"><div class="lg"><img src="${LOGO}" alt=""></div><div style="text-align:right"><div class="ttl">جملة</div><div class="sub bsub">للتجارة الالكترونية والتوزيع</div></div></div><div class="sp"></div>
     <button class="icobtn" onclick="go('cart')">${ic('cart',20)}${cc?`<span class="bdg">${n(cc)}</span>`:''}</button></div>
     <div class="deliv">${ic('pin',18)}<div class="sp"><div style="font-size:11.5px;opacity:.8;font-weight:600">التوصيل لـ</div>${esc(u.name)} — ${esc(regionName(u.regionId))}</div></div></div>`;
   return `${head}
@@ -977,7 +977,7 @@ function adminShell(u){
   const body={dash:adminDash,orders:adminOrders,products:adminProducts,reps:adminReps,customers:adminCustomers,regions:adminRegions,reports:adminReports,settings:adminSettings}[tab]||adminDash;
   return `<div class="adm">
   <aside class="side">
-    <div class="brand blink" role="link" tabindex="0" onclick="goBrandHome()" onkeydown="if(event.key==='Enter'||event.key===' ')goBrandHome()"><img src="${LOGO}" alt="جملة"><div><b>جملة</b><small>للتجارة الالكترونية والتوزيع</small></div></div>
+    <div class="brand blink" role="link" tabindex="0" onclick="goBrandHome()" onkeydown="if(event.key==='Enter'||event.key===' ')goBrandHome()"><img src="${LOGO}" alt=""><div><b>جملة</b><small>للتجارة الالكترونية والتوزيع</small></div></div>
     <div class="lab">لوحة الإدارة</div>
     ${nav.map(([t,l,i])=>`<button class="snav ${tab===t?'on':''}" onclick="go('${t}')">${ic(i,19)}<span class="txt">${l}</span>${t==='orders'&&newO?`<span class="bdg">${n(newO)}</span>`:''}</button>`).join('')}
     <div class="lab">متابعة</div>
