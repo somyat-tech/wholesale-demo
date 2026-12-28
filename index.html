@@ -135,6 +135,7 @@ h1,h2,h3,h4{margin:0}
 /* product grid */
 .pgrid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
 .pc{background:#fff;border-radius:18px;overflow:hidden;box-shadow:var(--sh);display:flex;flex-direction:column}
+.bx{font-size:11px;font-weight:700;color:#6b7c76;margin-top:3px}
 .stk{font-size:11px;font-weight:800;color:#0b5f59;margin-top:4px;opacity:.9}
 .pc .im{height:150px;display:flex;align-items:center;justify-content:center;font-size:46px;position:relative;background:#f6f8f7;background-size:contain;background-repeat:no-repeat;background-position:center}
 .pc .im .u{position:absolute;top:8px;left:8px;background:rgba(255,255,255,.92);border-radius:20px;padding:3px 9px;font-size:11px;font-weight:800;color:#33453f}
@@ -292,9 +293,10 @@ table.tbl{width:100%;border-collapse:collapse;font-size:13px}
 const KEY='gomla_v3_2026_12_06';           // مفتاح تخزين جديد: أي بيانات قديمة على المتصفح متظهرش
 /* ---------- منتجات تجريبية تتحمّل مع الصفحة (تظهر لكل الزوار) ---------- */
 const SEED_PRODUCTS=[
- {id:'seed-cc-stick',name:'سي سي استيك فراولة',cat:'بسكويت',unit:'كرتونة',pack:24,price:600,cost:500,qty:10,icon:'cookie',color:'#fde8e8',img:'cc-stick.jpg?v=6',inStock:true,createdAt:Date.now()},
- {id:'seed-lamar',name:'لامار ملبن عين جمل',cat:'حلوى',unit:'كرتونة',pack:12,price:636,cost:540,qty:10,icon:'candy',color:'#e8f0e4',img:'lamar.jpg?v=6',inStock:true,createdAt:Date.now()},
- {id:'seed-sushi',name:'سوشي كاندي',cat:'حلوى',unit:'كرتونة',pack:12,price:720,cost:600,qty:10,icon:'candy',color:'#fde8e8',img:'sushi-candy.jpg?v=6',inStock:true,createdAt:Date.now()}
+ {id:'seed-cc-stick',name:'سي سي استيك فراولة',cat:'بسكويت',unit:'كرتونة',pack:24,price:600,cost:500,qty:10,boxPrice:25,boxPieces:'٣٠ كيس',icon:'cookie',color:'#fde8e8',img:'cc-stick.jpg?v=6',inStock:true,createdAt:Date.now()},
+ {id:'seed-lamar',name:'لامار ملبن عين جمل',cat:'حلوى',unit:'كرتونة',pack:12,price:636,cost:540,qty:10,boxPrice:53,boxPieces:'١٢ قطعة',icon:'candy',color:'#e8f0e4',img:'lamar.jpg?v=6',inStock:true,createdAt:Date.now()},
+ {id:'seed-sushi',name:'سوشي كاندي',cat:'حلوى',unit:'كرتونة',pack:12,price:720,cost:600,qty:10,boxPrice:60,boxPieces:'٣٠ قطعة',icon:'candy',color:'#fde8e8',img:'sushi-candy.jpg?v=6',inStock:true,createdAt:Date.now()},
+ {id:'seed-bebeto',name:'بيبيتو شعرية ساور بلاست فراولة',cat:'حلوى',unit:'كرتونة',pack:12,price:2160,cost:1860,qty:10,boxPrice:180,boxPieces:'١٠٢ قطعة',icon:'candy',color:'#e6f0f5',img:'bebeto.jpg?v=1',inStock:true,createdAt:Date.now()}
 ];
 function withSeed(d){if(!d||typeof d!=='object')return d;if(!Array.isArray(d.products))d.products=[];
   SEED_PRODUCTS.forEach(function(s){var i=-1;d.products.forEach(function(p,j){if(p.id===s.id)i=j});if(i<0)d.products.push(Object.assign({},s));else d.products[i]=Object.assign({},d.products[i],s)});return d}
@@ -821,7 +823,7 @@ function gridHtml(list){
   if(!DB.products.length)return `<div class="card" style="grid-column:1/3;margin:0"><div class="empty"><div class="eic">${ic('tag',30)}</div><b>لسه مفيش منتجات</b><p>الكتالوج فاضي دلوقتي. أول ما الإدارة تضيف منتجات هتلاقيها هنا بأسعار الجملة.</p><button class="btn out" onclick="render()">حدّث الصفحة</button></div></div>`;
   if(!list.length)return `<div class="card" style="grid-column:1/3;margin:0"><div class="empty"><b>مفيش منتج بالاسم ده</b><p>جرّب كلمة تانية أو اختار قسم مختلف.</p></div></div>`;
   return list.map(p=>`<div class="pc">${pimg(p)}
-    <div class="bd"><div class="nm">${esc(p.name)}</div>${(p.qty!==""&&p.qty!=null&&!isNaN(Number(p.qty))&&Number(p.qty)>0)?`<div class="stk">متاح: ${n(Number(p.qty))} ${esc(p.unit||"كرتونة")}</div>`:""}
+    <div class="bd"><div class="nm">${esc(p.name)}</div>${p.boxPrice||p.boxPieces?`<div class="bx">العلبة: ${p.boxPrice?money(p.boxPrice):""}${p.boxPrice&&p.boxPieces?" · ":""}${p.boxPieces?esc(p.boxPieces):""}</div>`:""}${(p.qty!==""&&p.qty!=null&&!isNaN(Number(p.qty))&&Number(p.qty)>0)?`<div class="stk">متاح: ${n(Number(p.qty))} ${esc(p.unit||"كرتونة")}</div>`:""}
       <div class="ft"><div class="pr">${money(p.price)}</div>
       ${cart[p.id]?`<div class="qty"><button onclick="chg('${p.id}',1)">+</button><span>${n(cart[p.id])}</span><button onclick="chg('${p.id}',-1)">−</button></div>`:`<button class="addb" onclick="chg('${p.id}',1)">${ic('plus',18)}</button>`}</div>
     </div></div>`).join('');
