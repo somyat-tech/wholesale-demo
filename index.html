@@ -135,6 +135,7 @@ h1,h2,h3,h4{margin:0}
 /* product grid */
 .pgrid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
 .pc{background:#fff;border-radius:18px;overflow:hidden;box-shadow:var(--sh);display:flex;flex-direction:column}
+.stk{font-size:11px;font-weight:800;color:#0b5f59;margin-top:4px;opacity:.9}
 .pc .im{height:150px;display:flex;align-items:center;justify-content:center;font-size:46px;position:relative;background:#f6f8f7;background-size:contain;background-repeat:no-repeat;background-position:center}
 .pc .im .u{position:absolute;top:8px;left:8px;background:rgba(255,255,255,.92);border-radius:20px;padding:3px 9px;font-size:11px;font-weight:800;color:#33453f}
 .pc .bd{padding:9px 11px 11px;display:flex;flex-direction:column;gap:7px;flex:1}
@@ -820,7 +821,7 @@ function gridHtml(list){
   if(!DB.products.length)return `<div class="card" style="grid-column:1/3;margin:0"><div class="empty"><div class="eic">${ic('tag',30)}</div><b>لسه مفيش منتجات</b><p>الكتالوج فاضي دلوقتي. أول ما الإدارة تضيف منتجات هتلاقيها هنا بأسعار الجملة.</p><button class="btn out" onclick="render()">حدّث الصفحة</button></div></div>`;
   if(!list.length)return `<div class="card" style="grid-column:1/3;margin:0"><div class="empty"><b>مفيش منتج بالاسم ده</b><p>جرّب كلمة تانية أو اختار قسم مختلف.</p></div></div>`;
   return list.map(p=>`<div class="pc">${pimg(p)}
-    <div class="bd"><div class="nm">${esc(p.name)}</div>
+    <div class="bd"><div class="nm">${esc(p.name)}</div>${(p.qty!==""&&p.qty!=null&&!isNaN(Number(p.qty))&&Number(p.qty)>0)?`<div class="stk">متاح: ${n(Number(p.qty))} ${esc(p.unit||"كرتونة")}</div>`:""}
       <div class="ft"><div class="pr">${money(p.price)}</div>
       ${cart[p.id]?`<div class="qty"><button onclick="chg('${p.id}',1)">+</button><span>${n(cart[p.id])}</span><button onclick="chg('${p.id}',-1)">−</button></div>`:`<button class="addb" onclick="chg('${p.id}',1)">${ic('plus',18)}</button>`}</div>
     </div></div>`).join('');
