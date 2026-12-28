@@ -291,9 +291,9 @@ table.tbl{width:100%;border-collapse:collapse;font-size:13px}
 const KEY='gomla_v3_2026_12_06';           // مفتاح تخزين جديد: أي بيانات قديمة على المتصفح متظهرش
 /* ---------- منتجات تجريبية تتحمّل مع الصفحة (تظهر لكل الزوار) ---------- */
 const SEED_PRODUCTS=[
- {id:'seed-cc-stick',name:'سي سي استيك فراولة',cat:'بسكويت',unit:'كرتونة',pack:24,price:600,cost:500,qty:10,icon:'cookie',color:'#fde8e8',img:'cc-stick.jpg?v=2',inStock:true,createdAt:Date.now()},
- {id:'seed-lamar',name:'لامار ملبن عين جمل',cat:'حلوى',unit:'كرتونة',pack:12,price:636,cost:540,qty:'',icon:'candy',color:'#e8f0e4',img:'lamar.jpg?v=2',inStock:true,createdAt:Date.now()},
- {id:'seed-sushi',name:'سوشي كاندي',cat:'حلوى',unit:'كرتونة',pack:12,price:720,cost:600,qty:'',icon:'candy',color:'#fde8e8',img:'sushi-candy.jpg?v=2',inStock:true,createdAt:Date.now()}
+ {id:'seed-cc-stick',name:'سي سي استيك فراولة',cat:'بسكويت',unit:'كرتونة',pack:24,price:600,cost:500,qty:10,icon:'cookie',color:'#fde8e8',img:'cc-stick.jpg?v=3',inStock:true,createdAt:Date.now()},
+ {id:'seed-lamar',name:'لامار ملبن عين جمل',cat:'حلوى',unit:'كرتونة',pack:12,price:636,cost:540,qty:'',icon:'candy',color:'#e8f0e4',img:'lamar.jpg?v=3',inStock:true,createdAt:Date.now()},
+ {id:'seed-sushi',name:'سوشي كاندي',cat:'حلوى',unit:'كرتونة',pack:12,price:720,cost:600,qty:'',icon:'candy',color:'#fde8e8',img:'sushi-candy.jpg?v=3',inStock:true,createdAt:Date.now()}
 ];
 function withSeed(d){if(!d||typeof d!=='object')return d;if(!Array.isArray(d.products))d.products=[];
   SEED_PRODUCTS.forEach(function(s){if(!d.products.some(function(p){return p.id===s.id}))d.products.push(Object.assign({},s))});return d}
