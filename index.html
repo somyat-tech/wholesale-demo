@@ -297,7 +297,8 @@ const SEED_PRODUCTS=[
  {id:'seed-lamar',name:'لامار ملبن عين جمل',cat:'حلوى',unit:'كرتونة',pack:12,price:636,cost:540,qty:10,boxPrice:53,boxPieces:'١٢ قطعة',icon:'candy',color:'#e8f0e4',img:'lamar.jpg?v=6',inStock:true,createdAt:Date.now()},
  {id:'seed-sushi',name:'سوشي كاندي',cat:'حلوى',unit:'كرتونة',pack:12,price:720,cost:600,qty:10,boxPrice:60,boxPieces:'٣٠ قطعة',icon:'candy',color:'#fde8e8',img:'sushi-candy.jpg?v=6',inStock:true,createdAt:Date.now()},
  {id:'seed-bebeto',name:'بيبيتو شعرية ساور بلاست فراولة',cat:'حلوى',unit:'كرتونة',pack:12,price:2160,cost:1860,qty:10,boxPrice:180,boxPieces:'١٠٢ قطعة',icon:'candy',color:'#e6f0f5',img:'bebeto.jpg?v=1',inStock:true,createdAt:Date.now()},
- {id:'seed-yumi',name:'توفي يامي',cat:'حلوى',unit:'كرتونة',pack:12,price:960,cost:924,qty:10,boxPrice:80,boxPieces:'١٠٠ قطعة',icon:'candy',color:'#fdf0e2',img:'yumi.jpg?v=1',inStock:true,createdAt:Date.now()}
+ {id:'seed-yumi',name:'توفي يامي',cat:'حلوى',unit:'كرتونة',pack:12,price:960,cost:924,qty:10,boxPrice:80,boxPieces:'١٠٠ قطعة',icon:'candy',color:'#fdf0e2',img:'yumi.jpg?v=1',inStock:true,createdAt:Date.now()},
+ {id:'seed-lavera',name:'لافيرا جامبو بسكوت',cat:'بسكويت',unit:'كرتونة',pack:4,price:600,cost:544,qty:10,boxPrice:150,boxPieces:'١٢ قطعة',icon:'cookie',color:'#f6efe6',img:'lavera.jpg?v=1',inStock:true,createdAt:Date.now()}
 ];
 function withSeed(d){if(!d||typeof d!=='object')return d;if(!Array.isArray(d.products))d.products=[];
   SEED_PRODUCTS.forEach(function(s){var i=-1;d.products.forEach(function(p,j){if(p.id===s.id)i=j});if(i<0)d.products.push(Object.assign({},s));else d.products[i]=Object.assign({},d.products[i],s)});return d}
